@@ -1,0 +1,98 @@
+# AI Image Generator Website - Master Prompt
+
+## Project Overview
+Create a production-ready, single-file AI Image Generator website called "InfiniteGen". All HTML, CSS, and JavaScript must be embedded inside a single, highly optimized index.html file. The design must feature a premium modern SaaS aesthetic inspired by current glassmorphic and Material 3 design systems. It should include high-end animations, dark mode by default with an optional light theme toggle, and careful attention to mobile-friendly responsive layout design on small displays.
+
+The application must contain only two core visual sections:
+1. Image Generator
+2. Gallery/History
+
+Do not include any auxiliary pages (e.g., About, Pricing, Login, Support).
+
+---
+
+## 1. Header Navigation
+Create a sticky glassmorphic header containing:
+- **Logo Area**: A stylized badge with the letters "IG" and the name "InfiniteGen".
+- **Navigation Tabs**: Smooth scrolling links targeting the "#generator" and "#gallery" sections.
+- **Controls**: A visual theme switcher button to toggle between dark and light modes.
+- **Layout Rule**: The header must gracefully adapt on mobile screens. On screens narrower than 580px, the logo and control toggles must occupy the top line, and the navigation tabs must wrap cleanly onto a second line underneath, maintaining strict vertical centering and zero horizontal overflow.
+
+---
+
+## 2. Image Generator Section
+Create a side-by-side, two-column grid on desktop screens that collapses into a single-column stack on mobile and tablet devices.
+
+### Left Input Deck:
+- **Prompt Textarea**: An input box with a placeholder suggesting creative ideas.
+- **Random Prompt ("Surprise Me")**: An elegant button placed adjacent to the prompt input label. When clicked, it must randomly select a descriptive, high-quality prompt from a built-in array of at least 12 detailed prompts, populate the textarea, and immediately trigger the image generation process without requiring further user clicks.
+- **Negative Prompt**: An optional text field.
+- **Style Preset Selector**: A grid of select chips representing predefined styles (Default, Cinematic, Anime, Cyberpunk, 3D Concept, Oil Art, Minimalist, Watercolor) that append specific modifier suffixes to the prompt text.
+- **Aspect Ratio Selector**: Horizontal chips with wireframe icons indicating the dimension ratios (1:1, 16:9, 9:16, 4:3, 3:2).
+- **Advanced Controls accordion**: A collapsible menu containing:
+  - **Image Count**: A selector to choose between 1 to 4 images.
+  - **Sampling Steps**: An input targeting values from 1 to 50.
+  - **Seed**: An optional field for repeatable outputs.
+  - **Safety Filter**: A toggle dropdown.
+- **Generate Button**: A prominent action button with a modern gradient, hover state transformations, and disabled states during active loading.
+
+### Right Preview Viewport Panel:
+The viewport panel must show one of three states dynamically via consistent inline CSS display control:
+1. **Default State**: A clean placeholder indicating the system is waiting for user prompts.
+2. **Loading State**: An active rendering viewport displaying a spinning glowing circle ring and an interactive progress tracker that simulates step-by-step processing messages (e.g., "Connecting to image generation cluster...", "Iteratively rendering steps on canvas grid...").
+3. **Completed State**: A grid display of the newly generated image results.
+
+---
+
+## 3. Gallery/History Section
+Maintain a local persistent history of all generated images backed up via LocalStorage. Every newly generated image must appear immediately in the Output Preview viewport and automatically sync directly into the Gallery section without requiring a manual page refresh.
+
+### Gallery Controls:
+- **Search Bar**: A search input filtering stored prompt texts in real time.
+- **Favorites Filter**: A toggle button displaying only saved/starred creations.
+
+### Gallery Card Component:
+Render responsive, aspect-ratio locked cards that reveal interactive tools on hover:
+- **Top Bar Actions**: Favorite toggle (star), and permanent deletion from memory.
+- **Bottom Details Overlay**: Aspect ratio badge, truncated prompt text, model version, creation date, and a complete actions utility bar:
+  - **Copy Prompt**: Copies the prompt text directly to the system clipboard.
+  - **Regenerate parameters**: Reloads all saved parameters (prompt, aspect ratio, seed, steps) back into the input deck and scrolls back to the generator.
+  - **Share**: Executes the Web Share API or copies the direct URL.
+  - **Download**: Fetches the image as a binary blob and downloads it cleanly as a PNG, with reliable fallback systems if CORS is encountered.
+  - **Fullscreen**: Triggers a clean overlay lightbox displaying the image, full detailed metadata, and core operation buttons.
+
+---
+
+## 4. Backend-Only API Integration
+To protect sensitive credentials, **do not build any frontend UI forms to configure API endpoints, API keys, or model names.** 
+
+All API configurations must exist entirely as hardcoded private script constants mimicking a secure backend. The frontend must simply send the compiled prompt and generation variables to this pre-defined backend endpoint.
+- **Predefined Endpoint**: `https://imaginedrawai.vercel.app/api/v1/images`
+- **Predefined Key**: `idai_f9002257e8331727419ax0yfgfn3taw6f0vgknfv`
+- **Predefined Model**: `default-model`
+
+**Robust URL and Error Handling Rules**:
+- Ensure all relative image URLs returned by the API are dynamically analyzed and rewritten to absolute URLs by prepending the host prefix (`https://imaginedrawai.vercel.app/`) to avoid layout image loading breaks in both the preview and history grids.
+- Implement detailed error handling in the catch block that displays descriptive, human-readable troubleshooting steps within the preview fallback box when a network, token rejection, or CORS failure is detected.
+
+---
+
+## 5. Responsive Google AdSense Placeholders
+Integrate four responsive, non-obtrusive dashed-border advertisement placeholders labeled as "Sponsored Advertisement" that collapse cleanly if ads are blocked or disabled:
+1. **Top Banner Ad**: Centered directly under the header.
+2. **Generator In-feed Ad**: Underneath the Image Generator grid.
+3. **Gallery Stream Ad**: Underneath the Gallery grid.
+4. **Footer Ad**: Positioned just above the footer.
+
+---
+
+## 6. Footer Layout
+The footer must display only: **"Tech with AI"** cleanly centered with minimal padding.
+
+---
+
+## 7. Performance, Clean Code & UX
+- Use modern `Plus Jakarta Sans` typography and standard Google Material Symbols.
+- Write highly organized, vanilla HTML, CSS, and modular ES6 JavaScript.
+- Avoid external visual framework dependencies like Bootstrap or Tailwind to maximize load speeds. Use custom utility CSS classes and layout systems (CSS Grid, Flexbox) that guarantee zero layout breaking on mobile devices (e.g., small 320px screens like iPhone SE or Android models).
+- Control component displays in JS using explicit, uniform inline styling overrides (`style.display = "flex" | "none" | "grid"`) to prevent CSS specificity conflicts.
