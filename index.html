@@ -1,1 +1,1936 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InfiniteGen - Premium AI Image Generator</title>
+  
+  <!-- SEO & Open Graph Metadata -->
+  <meta name="description" content="InfiniteGen - Production-ready premium AI Image Generation platform. Generate beautiful high-resolution assets instantly.">
+  <meta name="keywords" content="AI Image Generator, Stable Diffusion, Midjourney style, premium image generator, InfiniteGen">
+  <meta property="og:title" content="InfiniteGen - Premium AI Image Generator">
+  <meta property="og:description" content="Generate beautiful premium images instantly with state-of-the-art AI.">
+  <meta property="og:type" content="website">
+  
+  <!-- Fonts & Icon Packs -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+
+  <style>
+    /* System Root & Variables (Material 3 & Dark/Light System) */
+    :root {
+      --bg-gradient: radial-gradient(circle at 50% 0%, #0c0a1c 0%, #030208 100%);
+      --bg-color: #030208;
+      --glass-card: rgba(15, 12, 30, 0.6);
+      --glass-card-hover: rgba(255, 255, 255, 0.04);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --glass-border-focus: rgba(139, 92, 246, 0.5);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-gradient: linear-gradient(135deg, #a855f7 0%, #6366f1 100%);
+      --accent-solid: #8b5cf6;
+      --accent-glow: rgba(139, 92, 246, 0.35);
+      --danger: #f43f5e;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --card-radius: 20px;
+      --btn-radius: 12px;
+      --transition-base: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .light-theme {
+      --bg-gradient: radial-gradient(circle at 50% 0%, #f8fafc 0%, #e2e8f0 100%);
+      --bg-color: #f8fafc;
+      --glass-card: rgba(255, 255, 255, 0.7);
+      --glass-card-hover: rgba(0, 0, 0, 0.02);
+      --glass-border: rgba(0, 0, 0, 0.08);
+      --glass-border-focus: rgba(99, 102, 241, 0.6);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --accent-gradient: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+      --accent-solid: #4f46e5;
+      --accent-glow: rgba(99, 102, 241, 0.2);
+    }
+
+    /* Base Setup */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scrollbar-width: thin;
+      scrollbar-color: var(--glass-border) transparent;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      font-family: var(--font-family);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      transition: background var(--transition-base), color var(--transition-base);
+      line-height: 1.5;
+    }
+
+    /* Core Navigation Header (Sticky Glassmorphic) */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--glass-card);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+      transition: var(--transition-base);
+    }
+
+    .header-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo-block {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .logo-shape {
+      background: var(--accent-gradient);
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 800;
+      font-size: 1.25rem;
+      box-shadow: 0 4px 15px var(--accent-glow);
+    }
+
+    .logo-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.75px;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(0, 0, 0, 0.15);
+      padding: 0.25rem;
+      border-radius: 100px;
+      border: 1px solid var(--glass-border);
+    }
+
+    .nav-tab {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.5rem 1.25rem;
+      border-radius: 100px;
+      transition: var(--transition-base);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .nav-tab:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-tab.active {
+      color: white;
+      background: var(--accent-gradient);
+      box-shadow: 0 4px 12px var(--accent-glow);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .btn-circle {
+      background: var(--glass-card-hover);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-base);
+    }
+
+    .btn-circle:hover, .btn-circle.active {
+      background: var(--accent-gradient);
+      color: white;
+      border-color: transparent;
+      box-shadow: 0 4px 12px var(--accent-glow);
+      transform: translateY(-2px);
+    }
+
+    /* Main Container Grid system */
+    main {
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    /* Ad Banner Space Stylings */
+    .ad-wrapper {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.12);
+      border: 1px dashed var(--glass-border);
+      border-radius: var(--card-radius);
+      padding: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 90px;
+      text-align: center;
+    }
+
+    .ad-tag {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.65;
+    }
+
+    /* Core Generator layout grid */
+    .generator-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    /* Card styling */
+    .premium-card {
+      background: var(--glass-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--card-radius);
+      padding: 1.75rem;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      transition: var(--transition-base);
+    }
+
+    /* Interactive Form Elements */
+    .input-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .input-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .btn-random {
+      background: var(--glass-card-hover);
+      border: 1px solid var(--glass-border);
+      color: var(--accent-solid);
+      padding: 0.35rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: var(--transition-base);
+    }
+
+    .btn-random:hover {
+      background: var(--accent-gradient);
+      color: white;
+      border-color: transparent;
+      box-shadow: 0 4px 10px var(--accent-glow);
+      transform: translateY(-1px);
+    }
+
+    .btn-random:active {
+      transform: translateY(0);
+    }
+
+    .input-field {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--btn-radius);
+      color: var(--text-primary);
+      padding: 0.85rem 1rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: var(--transition-base);
+      outline: none;
+      width: 100%;
+    }
+
+    .input-field:focus {
+      border-color: var(--glass-border-focus);
+      box-shadow: 0 0 0 4px var(--accent-glow);
+      background: rgba(0, 0, 0, 0.4);
+    }
+
+    textarea.input-field {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    /* Style Selector Grid Layout */
+    .style-scroll-container {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+    }
+
+    .style-chip {
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--btn-radius);
+      padding: 0.7rem 0.5rem;
+      text-align: center;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: var(--transition-base);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .style-chip:hover {
+      background: var(--glass-card-hover);
+      border-color: var(--text-secondary);
+    }
+
+    .style-chip.active {
+      background: var(--accent-gradient);
+      border-color: transparent;
+      color: white;
+      box-shadow: 0 4px 12px var(--accent-glow);
+    }
+
+    /* Aspect Ratio selection box */
+    .aspect-flex {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.5rem;
+    }
+
+    .aspect-btn {
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--btn-radius);
+      padding: 0.6rem 0.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: var(--transition-base);
+    }
+
+    .aspect-btn:hover {
+      background: var(--glass-card-hover);
+    }
+
+    .aspect-btn.active {
+      background: var(--accent-gradient);
+      border-color: transparent;
+      color: white;
+      box-shadow: 0 4px 12px var(--accent-glow);
+    }
+
+    .aspect-ratio-wireframe {
+      border: 2px solid currentColor;
+      border-radius: 3px;
+      opacity: 0.85;
+    }
+
+    /* Accordion / Collapsible section */
+    .collapsible-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      padding: 0.5rem 0;
+      font-weight: 700;
+      font-size: 0.95rem;
+      user-select: none;
+    }
+
+    .collapsible-pane {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .collapsible-pane.expanded {
+      max-height: 500px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    /* Action Trigger Buttons */
+    .btn-generate {
+      background: var(--accent-gradient);
+      color: white;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 1.1rem;
+      border: none;
+      border-radius: var(--btn-radius);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      transition: var(--transition-base);
+      box-shadow: 0 4px 15px var(--accent-glow);
+    }
+
+    .btn-generate:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px var(--accent-glow);
+      opacity: 0.95;
+    }
+
+    .btn-generate:disabled {
+      background: var(--glass-border);
+      color: var(--text-secondary);
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* Right Preview Screen Output */
+    .preview-screen {
+      min-height: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .preview-fallback {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1.25rem;
+      max-width: 340px;
+      color: var(--text-secondary);
+    }
+
+    .preview-fallback .large-symbol {
+      font-size: 4.5rem;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      opacity: 0.75;
+    }
+
+    /* Real-time Loader */
+    .rendering-loader {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      width: 100%;
+      padding: 2rem;
+    }
+
+    .glowing-ring {
+      width: 70px;
+      height: 70px;
+      border: 4px solid var(--glass-border);
+      border-top: 4px solid var(--accent-solid);
+      border-radius: 50%;
+      animation: rotateRing 1s linear infinite;
+    }
+
+    @keyframes rotateRing {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .rendering-progress-track {
+      width: 85%;
+      height: 6px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 20px;
+      overflow: hidden;
+      margin-top: 0.5rem;
+    }
+
+    .rendering-progress-thumb {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-gradient);
+      transition: width 0.3s ease;
+    }
+
+    .rendering-status-text {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    /* Render Results Frame Grid */
+    .viewport-image-grid {
+      display: none;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      width: 100%;
+    }
+
+    .viewport-card {
+      position: relative;
+      border-radius: var(--card-radius);
+      overflow: hidden;
+      border: 1px solid var(--glass-border);
+      aspect-ratio: 1/1;
+      background: #000;
+    }
+
+    .viewport-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Troubleshoot Diagnostic Block on Fetch Error */
+    .troubleshoot-panel {
+      margin-top: 1rem;
+      background: rgba(244, 63, 94, 0.1);
+      border: 1px solid var(--danger);
+      border-radius: var(--btn-radius);
+      padding: 1rem;
+      font-size: 0.85rem;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .troubleshoot-title {
+      font-weight: 700;
+      color: var(--danger);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* Section: Gallery Core Layout */
+    .gallery-section {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      scroll-margin-top: 100px;
+    }
+
+    .gallery-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .gallery-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.75px;
+    }
+
+    .gallery-controls-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .search-input-box {
+      position: relative;
+      min-width: 260px;
+    }
+
+    .search-input-box .input-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-secondary);
+    }
+
+    .search-input-box .input-field {
+      padding-left: 2.5rem;
+    }
+
+    /* Gallery Cards Grid */
+    .gallery-display-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .gallery-empty-state {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6rem 2rem;
+      text-align: center;
+      color: var(--text-secondary);
+      border: 2px dashed var(--glass-border);
+      border-radius: var(--card-radius);
+    }
+
+    .gallery-empty-state .material-symbols-outlined {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      opacity: 0.5;
+    }
+
+    /* Premium Hoverable Gallery Card Component */
+    .gallery-item-card {
+      position: relative;
+      border-radius: var(--card-radius);
+      overflow: hidden;
+      aspect-ratio: 1/1;
+      background: #000;
+      border: 1px solid var(--glass-border);
+      transition: var(--transition-base);
+    }
+
+    .gallery-item-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent-solid);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .gallery-item-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-item-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .item-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(3, 2, 8, 0.95) 0%, rgba(3, 2, 8, 0.5) 50%, rgba(3, 2, 8, 0.1) 100%);
+      opacity: 0;
+      transition: opacity var(--transition-base);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.25rem;
+    }
+
+    .gallery-item-card:hover .item-card-overlay {
+      opacity: 1;
+    }
+
+    .overlay-top {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.4rem;
+    }
+
+    .overlay-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .overlay-badge {
+      background: var(--accent-gradient);
+      color: white;
+      padding: 0.25rem 0.6rem;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      align-self: flex-start;
+      text-transform: uppercase;
+    }
+
+    .overlay-prompt {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: white;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .overlay-meta {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .meta-tag {
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+    }
+
+    .meta-tag .material-symbols-outlined {
+      font-size: 0.85rem;
+    }
+
+    .overlay-toolkit {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 0.4rem;
+    }
+
+    .tool-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: white;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: var(--transition-base);
+    }
+
+    .tool-btn:hover {
+      background: var(--accent-gradient);
+      border-color: transparent;
+      transform: scale(1.1);
+    }
+
+    .tool-btn.favorite-btn.active {
+      color: #f59e0b;
+      background: rgba(245, 158, 11, 0.2);
+      border-color: #f59e0b;
+    }
+
+    .btn {
+      padding: 0.65rem 1.25rem;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border-radius: var(--btn-radius);
+      cursor: pointer;
+      border: none;
+      transition: var(--transition-base);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-primary);
+      border: 1px solid var(--glass-border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--glass-card-hover);
+    }
+
+    .btn-primary {
+      background: var(--accent-gradient);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    /* Fullscreen Lightbox Frame */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 2, 8, 0.98);
+      z-index: 3000;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .lightbox-overlay.show {
+      display: flex;
+    }
+
+    .lightbox-close-btn {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      color: white;
+      cursor: pointer;
+      font-size: 2rem;
+    }
+
+    .lightbox-content-wrapper {
+      max-width: 90%;
+      max-height: 70vh;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .lightbox-content-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .lightbox-panel {
+      max-width: 750px;
+      margin-top: 1.5rem;
+      text-align: center;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .lightbox-prompt-text {
+      font-size: 0.95rem;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    .lightbox-meta-row {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .lightbox-actions {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    /* Toast Notification Floating Area */
+    #toast-container {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      max-width: 360px;
+      width: calc(100% - 4rem);
+    }
+
+    .toast-popup {
+      background: rgba(15, 12, 30, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      color: white;
+      border-radius: var(--btn-radius);
+      padding: 1rem;
+      display: flex;
+      gap: 0.75rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      transform: translateX(120%);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .toast-popup.show {
+      transform: translateX(0);
+    }
+
+    .toast-symbol {
+      font-size: 1.35rem;
+    }
+
+    .toast-success .toast-symbol { color: var(--success); }
+    .toast-error .toast-symbol { color: var(--danger); }
+    .toast-info .toast-symbol { color: var(--accent-solid); }
+
+    .toast-body {
+      flex: 1;
+    }
+
+    .toast-header-text {
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-bottom: 0.15rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .toast-desc-text {
+      font-size: 0.8rem;
+      color: #e2e8f0;
+    }
+
+    /* Footer styling */
+    footer {
+      border-top: 1px solid var(--glass-border);
+      padding: 1.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      background: rgba(0, 0, 0, 0.25);
+      margin-top: auto;
+    }
+
+    footer strong {
+      color: var(--text-primary);
+    }
+
+    /* Accessibility improvements */
+    button:focus, select:focus {
+      outline: 2px solid var(--accent-solid);
+    }
+
+    /* Mobile Responsiveness & Layout Refinement */
+    @media (max-width: 1024px) {
+      .generator-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .style-scroll-container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 580px) {
+      .header-container {
+        padding: 0.75rem 1rem;
+        flex-wrap: wrap;
+        justify-content: space-between;
+      }
+      .logo-block {
+        order: 1;
+      }
+      .header-controls {
+        order: 2;
+      }
+      .nav-links {
+        order: 3;
+        width: 100%;
+        margin-top: 0.75rem;
+        justify-content: center;
+      }
+      main {
+        padding: 1rem;
+        gap: 1.5rem;
+      }
+      .premium-card {
+        padding: 1.25rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .aspect-flex {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .field-row {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+      .gallery-display-grid {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      }
+    }
+  </style>
+<meta name='google-adsense-platform-account' content='ca-host-pub-1556223355139109'/>
+<meta name='google-adsense-platform-domain' content='blogspot.com'/>
+<!-- --><style type="text/css">@import url(//www.blogger.com/static/v1/v-css/navbar/3334278262-classic.css);
+div.b-mobile {display:none;}
+</style>
+
+</head>
+<body><script type="text/javascript">
+    function setAttributeOnload(object, attribute, val) {
+      if(window.addEventListener) {
+        window.addEventListener('load',
+          function(){ object[attribute] = val; }, false);
+      } else {
+        window.attachEvent('onload', function(){ object[attribute] = val; });
+      }
+    }
+  </script>
+<div id="navbar-iframe-container"></div>
+<script type="text/javascript" src="https://apis.google.com/js/platform.js"></script>
+<script type="text/javascript">
+      gapi.load("gapi.iframes:gapi.iframes.style.bubble", function() {
+        if (gapi.iframes && gapi.iframes.getContext) {
+          gapi.iframes.getContext().openChild({
+              url: 'https://www.blogger.com/navbar/2829198722116476746?origin\x3dhttps://infinitegen-freee.blogspot.com',
+              where: document.getElementById("navbar-iframe-container"),
+              id: "navbar-iframe"
+          });
+        }
+      });
+    </script>
+
+  <!-- Floating Toast Notifications -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- Sticky Main Header -->
+  <header>
+    <div class="header-container">
+      <a href="#" class="logo-block">
+        <div class="logo-shape">IG</div>
+        <div class="logo-title">InfiniteGen</div>
+      </a>
+      
+      <div class="nav-links">
+        <a href="#generator" class="nav-tab active" id="tab-generator">
+          <span class="material-symbols-outlined" style="font-size: 1.15rem;">auto_awesome</span>
+          Generate
+        </a>
+        <a href="#gallery" class="nav-tab" id="tab-gallery">
+          <span class="material-symbols-outlined" style="font-size: 1.15rem;">collections</span>
+          Gallery
+        </a>
+      </div>
+
+      <div class="header-controls">
+        <button class="btn-circle" id="theme-btn" title="Toggle theme layout" aria-label="Toggle visual theme">
+          <span class="material-symbols-outlined" id="theme-btn-icon">light_mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Ad Banner: Top adaptive display -->
+    <div class="ad-wrapper" id="top-banner-ad">
+      <div class="ad-tag">
+        <span class="material-symbols-outlined" style="font-size: 1.25rem;">campaign</span>
+        <span>Sponsored Advertisement (Top Banner)</span>
+      </div>
+    </div>
+
+    <!-- Active Working Space -->
+    <section class="generator-grid" id="generator" style="scroll-margin-top: 100px;">
+      <!-- Input parameter card -->
+      <div class="premium-card">
+        <div class="input-wrapper">
+          <label class="input-label" for="txt-prompt">
+            <span>Describe your image</span>
+            <button class="btn-random" id="btn-random" title="Choose a random creative prompt">
+              <span class="material-symbols-outlined" style="font-size: 1.1rem;">casino</span>
+              Surprise Me
+            </button>
+          </label>
+          <textarea id="txt-prompt" class="input-field" placeholder="A stunning futuristic cyber-city with towering structures, glowing paths, deep violet and cyan aesthetics..."></textarea>
+        </div>
+
+        <div class="input-wrapper">
+          <label class="input-label" for="txt-negative-prompt">Negative Prompt</label>
+          <input type="text" id="txt-negative-prompt" class="input-field" placeholder="blurry, low quality, pixelated, bad proportions, bad anatomy">
+        </div>
+
+        <!-- Render Styles selection grid -->
+        <div class="input-wrapper">
+          <label class="input-label">Art Style</label>
+          <div class="style-scroll-container" id="style-selector">
+            <div class="style-chip active" data-style="none">Default</div>
+            <div class="style-chip" data-style="cinematic">Cinematic</div>
+            <div class="style-chip" data-style="anime">Anime</div>
+            <div class="style-chip" data-style="cyberpunk">Cyberpunk</div>
+            <div class="style-chip" data-style="3d-render">3D Concept</div>
+            <div class="style-chip" data-style="oil">Oil Art</div>
+            <div class="style-chip" data-style="minimalist">Minimalist</div>
+            <div class="style-chip" data-style="watercolor">Watercolor</div>
+          </div>
+        </div>
+
+        <!-- Aspect ratio selectors -->
+        <div class="input-wrapper">
+          <label class="input-label">Aspect Ratio</label>
+          <div class="aspect-flex" id="aspect-selector">
+            <div class="aspect-btn active" data-aspect="1:1">
+              <div class="aspect-ratio-wireframe" style="width: 14px; height: 14px;"></div>
+              1:1
+            </div>
+            <div class="aspect-btn" data-aspect="16:9">
+              <div class="aspect-ratio-wireframe" style="width: 20px; height: 11px;"></div>
+              16:9
+            </div>
+            <div class="aspect-btn" data-aspect="9:16">
+              <div class="aspect-ratio-wireframe" style="width: 11px; height: 20px;"></div>
+              9:16
+            </div>
+            <div class="aspect-btn" data-aspect="4:3">
+              <div class="aspect-ratio-wireframe" style="width: 18px; height: 14px;"></div>
+              4:3
+            </div>
+            <div class="aspect-btn" data-aspect="3:2">
+              <div class="aspect-ratio-wireframe" style="width: 18px; height: 12px;"></div>
+              3:2
+            </div>
+          </div>
+        </div>
+
+        <!-- Collapsible segment (Advanced configurations) -->
+        <div>
+          <div class="collapsible-trigger" id="adv-settings-trigger">
+            <span>Advanced Controls</span>
+            <span class="material-symbols-outlined" id="adv-settings-arrow">expand_more</span>
+          </div>
+          <div class="collapsible-pane" id="adv-settings-pane">
+            <div class="field-row">
+              <div class="input-wrapper">
+                <label class="input-label" for="num-images">Image Count</label>
+                <select id="num-images" class="input-field" style="cursor: pointer;">
+                  <option value="1">1 Image</option>
+                  <option value="2" selected>2 Images</option>
+                  <option value="3">3 Images</option>
+                  <option value="4">4 Images</option>
+                </select>
+              </div>
+              <div class="input-wrapper">
+                <label class="input-label" for="val-steps">Sampling Steps</label>
+                <input type="number" id="val-steps" class="input-field" value="8" min="1" max="50">
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="input-wrapper">
+                <label class="input-label" for="val-seed">Seed (Optional)</label>
+                <input type="number" id="val-seed" class="input-field" placeholder="Randomized seed">
+              </div>
+              <div class="input-wrapper">
+                <label class="input-label" for="val-safety">Safety Filter</label>
+                <select id="val-safety" class="input-field" style="cursor: pointer;">
+                  <option value="true" selected>Enabled (Standard)</option>
+                  <option value="false">Disabled</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-generate" id="generator-submit">
+          <span class="material-symbols-outlined">bolt</span>
+          Synthesize Masterpiece
+        </button>
+      </div>
+
+      <!-- Right Column Visualizer Output Viewport -->
+      <div class="premium-card preview-screen" id="viewport-preview">
+        <!-- Default State fallback message -->
+        <div class="preview-fallback" id="preview-default-view">
+          <span class="material-symbols-outlined large-symbol">brush</span>
+          <h2>Awaiting Canvas Instructions</h2>
+          <p>Fill out the fields on the left and trigger synthesis to watch the AI engine materialize pixels.</p>
+        </div>
+
+        <!-- Render animation status screen -->
+        <div class="rendering-loader" id="preview-rendering-view">
+          <div class="glowing-ring"></div>
+          <div style="text-align: center; width: 100%;">
+            <div class="rendering-status-text" id="render-status-msg">Initializing layout...</div>
+            <div class="rendering-progress-track">
+              <div class="rendering-progress-thumb" id="render-progress-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Synthesized results viewport -->
+        <div class="viewport-image-grid" id="preview-grid-view"></div>
+      </div>
+    </section>
+
+    <!-- Ad Space 2: Mid page generator ad -->
+    <div class="ad-wrapper" id="generator-ad">
+      <div class="ad-tag">
+        <span class="material-symbols-outlined" style="font-size: 1.25rem;">campaign</span>
+        <span>Sponsored Advertisement (Inline Generator Banner)</span>
+      </div>
+    </div>
+
+    <!-- Section: LocalStorage Persistent Gallery -->
+    <section class="gallery-section" id="gallery">
+      <div class="gallery-toolbar">
+        <h2 class="gallery-title">Synthesized Creations</h2>
+        <div class="gallery-controls-row">
+          <div class="search-input-box">
+            <span class="material-symbols-outlined input-icon">search</span>
+            <input type="text" id="gallery-search-field" class="input-field" placeholder="Search prompts...">
+          </div>
+          <button class="btn btn-secondary" id="gallery-fav-filter" style="display: flex; align-items: center; gap: 0.5rem;">
+            <span class="material-symbols-outlined" style="font-size: 1.1rem;">star</span>
+            Favorites Only
+          </button>
+        </div>
+      </div>
+
+      <div class="gallery-display-grid" id="gallery-render-target">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- Ad Space 3: Gallery in-feed ad -->
+    <div class="ad-wrapper" id="gallery-ad">
+      <div class="ad-tag">
+        <span class="material-symbols-outlined" style="font-size: 1.25rem;">campaign</span>
+        <span>Sponsored Advertisement (Gallery Stream)</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- Ad Space 4: Sticky or full bottom footer banner -->
+  <div class="ad-wrapper" id="footer-ad" style="max-width: 1440px; margin: 1rem auto; width: calc(100% - 3rem);">
+    <div class="ad-tag">
+      <span class="material-symbols-outlined" style="font-size: 1.25rem;">campaign</span>
+      <span>Sponsored Advertisement (Footer Ad Placement)</span>
+    </div>
+  </div>
+
+  <footer>
+    <p>Tech with AI</p>
+  </footer>
+
+  <!-- Fullscreen Lightbox Frame modal -->
+  <div class="lightbox-overlay" id="lightbox-modal">
+    <span class="material-symbols-outlined lightbox-close-btn" id="lightbox-close-trigger">close</span>
+    <div class="lightbox-content-wrapper">
+      <img src="" alt="InfiniteGen Synthesis Viewer" id="lightbox-main-img">
+    </div>
+    <div class="lightbox-panel">
+      <p class="lightbox-prompt-text" id="lightbox-display-prompt"></p>
+      <div class="lightbox-meta-row" id="lightbox-display-meta"></div>
+      <div class="lightbox-actions" id="lightbox-display-actions"></div>
+    </div>
+  </div>
+
+  <script>
+    // Style Modifiers mapping
+    const STYLE_PRESETS = {
+      none: "",
+      cinematic: ", dramatic cinematic lens photography, hyperrealistic atmosphere, dynamic exposure, photoreal 8k",
+      anime: ", dynamic anime style illustration, rich detailed scenery, visual key art masterpiece",
+      cyberpunk: ", cyberpunk futuristic cityscape, dense architectural layouts, high neon saturation, volumetric mist",
+      "3d-render": ", polished 3d modeling render, octane renderer, clay materials, vibrant global illumination",
+      oil: ", classical expressive oil painting, thick canvas texture brush strokes, rich fine arts exposition style",
+      minimalist: ", clean vector graphic minimalism design, flat shape styling, solid conceptual palette layout",
+      watercolor: ", soft fine arts watercolor texture, natural wet bleeding painting, soft color gradients"
+    };
+
+    // System States
+    let activeStylePreset = "none";
+    let activeAspectRatio = "1:1";
+    let filterFavoritesOnly = false;
+    let savedCreations = [];
+
+    // Safe, embedded Backend Configurations (No UI controls - protected logic)
+    const BACKEND_CONFIG = {
+      endpoint: "https://imaginedrawai.vercel.app/api/v1/images",
+      key: "idai_f9002257e8331727419ax0yfgfn3taw6f0vgknfv",
+      model: "default-model"
+    };
+
+    // Built-in High-quality Collection of Creative Prompts
+    const RANDOM_PROMPTS = [
+      "A majestic red panda wearing an intricately detailed astronaut helmet, deep starry cosmos backdrop, cinematic, 8k resolution",
+      "Rainy neon-drenched cyberpunk alleyway at night, reflections on water puddles, hovering vehicles, atmospheric sci-fi",
+      "Epic ancient fantasy library with winding wooden staircases and enchanted glowing books floating in the air",
+      "Isometric cute cottage nestled deep inside a mystical glowing forest, warm lighting, blender 3D style concept art",
+      "Classical textured oil painting of a sweeping mountain range during sunset, soft golden hour lighting, textured brushstrokes",
+      "Minimalist vector graphic design landscape of a serene desert oasis, warm gradient sunset, clean clean lines",
+      "Soft watercolor painting of a sleepy white kitten curled up under colorful wild flowers in an English country garden",
+      "Hyper-realistic macro photography portrait of a colorful exotic parrot with brilliant iridescent feathers, soft focus background",
+      "Futuristic underwater metropolis protected by immense glass domes, coral reefs, bioluminescent creatures, sci-fi concept",
+      "Vibrant majestic phoenix bird rising gracefully from burning coal embers, fire wings, fantasy digital masterpiece",
+      "Charming steampunk coffee parlor filled with intricate brass pipes, ticking clocks, copper boilers, and warm ambient mist",
+      "Surreal heavenly dreamscape displaying floating grass islands, pink cherry blossoms, and waterfalls running into the sky"
+    ];
+
+    // DOM selectors Mapping
+    const dom = {
+      themeBtn: document.getElementById("theme-btn"),
+      themeBtnIcon: document.getElementById("theme-btn-icon"),
+      btnRandom: document.getElementById("btn-random"),
+      txtPrompt: document.getElementById("txt-prompt"),
+      txtNegativePrompt: document.getElementById("txt-negative-prompt"),
+      styleSelector: document.getElementById("style-selector"),
+      aspectSelector: document.getElementById("aspect-selector"),
+      advSettingsTrigger: document.getElementById("adv-settings-trigger"),
+      advSettingsArrow: document.getElementById("adv-settings-arrow"),
+      advSettingsPane: document.getElementById("adv-settings-pane"),
+      numImages: document.getElementById("num-images"),
+      valSteps: document.getElementById("val-steps"),
+      valSeed: document.getElementById("val-seed"),
+      valSafety: document.getElementById("val-safety"),
+      generatorSubmit: document.getElementById("generator-submit"),
+      viewportPreview: document.getElementById("viewport-preview"),
+      previewDefaultView: document.getElementById("preview-default-view"),
+      previewRenderingView: document.getElementById("preview-rendering-view"),
+      renderStatusMsg: document.getElementById("render-status-msg"),
+      renderProgressFill: document.getElementById("render-progress-fill"),
+      previewGridView: document.getElementById("preview-grid-view"),
+      galleryRenderTarget: document.getElementById("gallery-render-target"),
+      gallerySearchField: document.getElementById("gallery-search-field"),
+      galleryFavFilter: document.getElementById("gallery-fav-filter"),
+      lightboxModal: document.getElementById("lightbox-modal"),
+      lightboxCloseTrigger: document.getElementById("lightbox-close-trigger"),
+      lightboxMainImg: document.getElementById("lightbox-main-img"),
+      lightboxDisplayPrompt: document.getElementById("lightbox-display-prompt"),
+      lightboxDisplayMeta: document.getElementById("lightbox-display-meta"),
+      lightboxDisplayActions: document.getElementById("lightbox-display-actions"),
+      tabGenerator: document.getElementById("tab-generator"),
+      tabGallery: document.getElementById("tab-gallery")
+    };
+
+    // System Startup Initializers
+    window.addEventListener("DOMContentLoaded", () => {
+      initSavedTheme();
+      initGalleryHistory();
+      initSystemActions();
+    });
+
+    // Theme Switch Layout Engine
+    function initSavedTheme() {
+      const activeTheme = localStorage.getItem("inf_gen_theme") || "dark";
+      if (activeTheme === "light") {
+        document.body.classList.add("light-theme");
+        dom.themeBtnIcon.innerText = "dark_mode";
+      } else {
+        document.body.classList.remove("light-theme");
+        dom.themeBtnIcon.innerText = "light_mode";
+      }
+    }
+
+    dom.themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("light-theme");
+      const isLightNow = document.body.classList.contains("light-theme");
+      localStorage.setItem("inf_gen_theme", isLightNow ? "light" : "dark");
+      dom.themeBtnIcon.innerText = isLightNow ? "dark_mode" : "light_mode";
+      showToast(isLightNow ? "Light theme dynamic mode applied." : "Dark theme dynamic mode applied.", "info");
+    });
+
+    // Form Interactions
+    dom.advSettingsTrigger.addEventListener("click", () => {
+      const open = dom.advSettingsPane.classList.toggle("expanded");
+      dom.advSettingsArrow.innerText = open ? "expand_less" : "expand_more";
+    });
+
+    dom.styleSelector.addEventListener("click", (e) => {
+      const target = e.target.closest(".style-chip");
+      if (!target) return;
+      document.querySelectorAll("#style-selector .style-chip").forEach(c => c.classList.remove("active"));
+      target.classList.add("active");
+      activeStylePreset = target.dataset.style;
+    });
+
+    dom.aspectSelector.addEventListener("click", (e) => {
+      const target = e.target.closest(".aspect-btn");
+      if (!target) return;
+      document.querySelectorAll("#aspect-selector .aspect-btn").forEach(b => b.classList.remove("active"));
+      target.classList.add("active");
+      activeAspectRatio = target.dataset.aspect;
+    });
+
+    // Random prompt selector setup
+    dom.btnRandom.addEventListener("click", () => {
+      const randomIndex = Math.floor(Math.random() * RANDOM_PROMPTS.length);
+      const selectedPrompt = RANDOM_PROMPTS[randomIndex];
+      dom.txtPrompt.value = selectedPrompt;
+      showToast("High-quality prompt selected! Starting synthesis...", "success");
+      
+      // Instantly start image generation
+      dom.generatorSubmit.click();
+    });
+
+    // Utility Setup Actions
+    function initSystemActions() {
+      // Smooth Scroll Tabs Navigation
+      dom.tabGenerator.addEventListener("click", (e) => {
+        e.preventDefault();
+        document.getElementById("generator").scrollIntoView({ behavior: "smooth" });
+        setTabHighlight("tab-generator");
+      });
+
+      dom.tabGallery.addEventListener("click", (e) => {
+        e.preventDefault();
+        document.getElementById("gallery").scrollIntoView({ behavior: "smooth" });
+        setTabHighlight("tab-gallery");
+      });
+
+      window.addEventListener("scroll", () => {
+        const genRect = document.getElementById("generator").getBoundingClientRect();
+        const galRect = document.getElementById("gallery").getBoundingClientRect();
+        if (Math.abs(genRect.top) < Math.abs(galRect.top)) {
+          setTabHighlight("tab-generator");
+        } else {
+          setTabHighlight("tab-gallery");
+        }
+      });
+
+      // Gallery Filters search and interaction events
+      dom.gallerySearchField.addEventListener("input", renderGalleryGrid);
+      dom.galleryFavFilter.addEventListener("click", () => {
+        filterFavoritesOnly = !filterFavoritesOnly;
+        dom.galleryFavFilter.classList.toggle("btn-primary", filterFavoritesOnly);
+        dom.galleryFavFilter.classList.toggle("btn-secondary", !filterFavoritesOnly);
+        renderGalleryGrid();
+      });
+
+      // Lightbox Frame close handlers
+      dom.lightboxCloseTrigger.addEventListener("click", () => dom.lightboxModal.classList.remove("show"));
+      dom.lightboxModal.addEventListener("click", (e) => {
+        if (e.target === dom.lightboxModal) dom.lightboxModal.classList.remove("show");
+      });
+    }
+
+    function setTabHighlight(tabId) {
+      dom.tabGenerator.classList.toggle("active", tabId === "tab-generator");
+      dom.tabGallery.classList.toggle("active", tabId === "tab-gallery");
+    }
+
+    // Dynamic Toast Engine
+    function showToast(desc, type = "info", headerText = "") {
+      const parent = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      toast.className = `toast-popup toast-${type}`;
+
+      let symbol = "info";
+      let title = "System message";
+      if (type === "success") { symbol = "verified"; title = "Action Success"; }
+      if (type === "error") { symbol = "warning"; title = "System Warning"; }
+
+      toast.innerHTML = `
+        <span class="material-symbols-outlined toast-symbol">${symbol}</span>
+        <div class="toast-body">
+          <div class="toast-header-text">${headerText || title}</div>
+          <div class="toast-desc-text">${desc}</div>
+        </div>
+      `;
+
+      parent.appendChild(toast);
+      setTimeout(() => toast.classList.add("show"), 50);
+
+      setTimeout(() => {
+        toast.classList.remove("show");
+        setTimeout(() => toast.remove(), 400);
+      }, 4000);
+    }
+
+    // Interactive progress simulated loop
+    let renderingProgressTimer = null;
+    function beginVisualProgress() {
+      dom.renderProgressFill.style.width = "0%";
+      let count = 0;
+
+      const workflowStatus = [
+        { progress: 12, msg: "Connecting to image generation cluster..." },
+        { progress: 28, msg: "Authorizing security access and parameters..." },
+        { progress: 48, msg: "Deconstructing prompt features and style parameters..." },
+        { progress: 72, msg: "Iteratively rendering steps on canvas grid..." },
+        { progress: 88, msg: "Encoding resulting image binaries..." },
+        { progress: 98, msg: "Assembling final image assets..." }
+      ];
+
+      renderingProgressTimer = setInterval(() => {
+        if (count < 98) {
+          count += Math.random() * 4 + 1;
+          if (count > 98) count = 98;
+          dom.renderProgressFill.style.width = `${count}%`;
+
+          const currentCheckpoint = workflowStatus.find(step => count <= step.progress);
+          if (currentCheckpoint) {
+            dom.renderStatusMsg.innerText = currentCheckpoint.msg;
+          }
+        }
+      }, 350);
+    }
+
+    function terminateVisualProgress() {
+      if (renderingProgressTimer) {
+        clearInterval(renderingProgressTimer);
+        renderingProgressTimer = null;
+      }
+      dom.renderProgressFill.style.width = "100%";
+    }
+
+    // Helper to format/ensure absolute URLs (to avoid local file preview / relative path breaks)
+    function ensureAbsoluteUrl(url) {
+      if (!url) return "";
+      if (url.startsWith("http://") || url.startsWith("https://") || url.startsWith("data:")) {
+        return url;
+      }
+      const cleanUrl = url.startsWith("/") ? url.substring(1) : url;
+      return `https://imaginedrawai.vercel.app/${cleanUrl}`;
+    }
+
+    // Generation Submit trigger handling
+    dom.generatorSubmit.addEventListener("click", async () => {
+      const userPrompt = dom.txtPrompt.value.trim();
+      if (!userPrompt) {
+        showToast("Please input a text description describing your desired generation.", "error", "Empty prompt block");
+        dom.txtPrompt.focus();
+        return;
+      }
+
+      // Transition layouts states using inline style overrides to bypass class override issues
+      dom.previewDefaultView.style.display = "none";
+      dom.previewGridView.style.display = "none";
+      dom.previewRenderingView.style.display = "flex";
+      dom.generatorSubmit.disabled = true;
+      dom.generatorSubmit.innerText = "Synthesizing pixels...";
+
+      beginVisualProgress();
+
+      const calculatedPrompt = userPrompt + (STYLE_PRESETS[activeStylePreset] || "");
+      const sampleCount = parseInt(dom.numImages.value, 10) || 2;
+      const samplingSteps = parseInt(dom.valSteps.value, 10) || 8;
+      const samplingSeed = parseInt(dom.valSeed.value, 10) || Math.floor(Math.random() * 99999999);
+      const safetyOption = dom.valSafety.value === "true";
+
+      try {
+        const payloadData = {
+          prompt: calculatedPrompt,
+          image: sampleCount,
+          dimensions: activeAspectRatio,
+          safety: safetyOption,
+          steps: samplingSteps,
+          seed: samplingSeed
+        };
+
+        const resultUrls = await executeImageAPI(payloadData);
+
+        terminateVisualProgress();
+        showToast(`Render of ${resultUrls.length} canvas image completed successfully!`, "success", "Render Completed");
+
+        // Save new compositions to memory with safe absolute URLs
+        const instantiatedObjects = resultUrls.map(url => {
+          const absoluteUrl = ensureAbsoluteUrl(url);
+          const creation = {
+            id: Date.now() + "_" + Math.floor(Math.random() * 10000),
+            url: absoluteUrl,
+            prompt: calculatedPrompt,
+            negativePrompt: dom.txtNegativePrompt.value.trim() || "none",
+            model: BACKEND_CONFIG.model,
+            resolution: translateAspectRatioToRes(activeAspectRatio),
+            time: new Date().toLocaleString(),
+            aspect: activeAspectRatio,
+            favorite: false,
+            seed: samplingSeed,
+            steps: samplingSteps
+          };
+          savedCreations.unshift(creation);
+          return creation;
+        });
+
+        localStorage.setItem("inf_gen_gallery_items", JSON.stringify(savedCreations));
+        
+        // Immediately sync and render the updated Gallery grid
+        renderGalleryGrid();
+
+        // Immediately update preview viewport grid and show it
+        displayViewportRenderPreviews(instantiatedObjects);
+
+        dom.previewDefaultView.style.display = "none";
+        dom.previewRenderingView.style.display = "none";
+        dom.previewGridView.style.display = "grid";
+
+      } catch (err) {
+        terminateVisualProgress();
+        dom.previewDefaultView.style.display = "flex";
+        dom.previewRenderingView.style.display = "none";
+        dom.previewGridView.style.display = "none";
+        
+        showToast(err.message || "Synthesis engine encountered an external network error.", "error", "Generation Failed");
+
+        // Populate a helpful troubleshoot guide inside preview panel so developers know exactly what broke
+        dom.previewDefaultView.innerHTML = `
+          <span class="material-symbols-outlined large-symbol" style="color: var(--danger);">report_gmailerrorred</span>
+          <h2 style="color: var(--danger);">Engine Pipeline Blocked</h2>
+          <p>${err.message}</p>
+          <div class="troubleshoot-panel">
+            <div class="troubleshoot-title">
+              <span class="material-symbols-outlined">info</span>
+              <span>Possible Causes:</span>
+            </div>
+            1. <strong>Network Connection:</strong> Please check your internet connection status.<br>
+            2. <strong>CORS Restrictions:</strong> Browsers might block requests to remote resources from raw local origins.<br>
+            3. <strong>Server Status:</strong> The image generation model cluster might be temporarily offline.
+          </div>
+        `;
+      } finally {
+        dom.generatorSubmit.disabled = false;
+        dom.generatorSubmit.innerHTML = `
+          <span class="material-symbols-outlined">bolt</span>
+          Synthesize Masterpiece
+        `;
+      }
+    });
+
+    // Main fetch pipeline
+    async function executeImageAPI(payload) {
+      const apiEndpoint = BACKEND_CONFIG.endpoint;
+      const authorizationHeader = `Bearer ${BACKEND_CONFIG.key}`;
+
+      const controller = new AbortController();
+      const signalTimeout = setTimeout(() => controller.abort(), 60000); // 1 minute safety timeout
+
+      try {
+        const response = await fetch(apiEndpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": authorizationHeader
+          },
+          body: JSON.stringify(payload),
+          signal: controller.signal
+        });
+
+        clearTimeout(signalTimeout);
+
+        if (response.status === 401 || response.status === 403) {
+          throw new Error("Invalid API authorization rejected by the remote model engine.");
+        } else if (response.status === 429) {
+          throw new Error("Synthesis rate limit exceeded. Please wait shortly before next generation.");
+        } else if (!response.ok) {
+          const detail = await response.text();
+          throw new Error(detail || `API responded with status code error: ${response.status}`);
+        }
+
+        const data = await response.json();
+        if (!data || !data.images || !Array.isArray(data.images) || data.images.length === 0) {
+          throw new Error("Synthesizer completed processing but returned an empty array of image URLs.");
+        }
+
+        return data.images;
+
+      } catch (err) {
+        clearTimeout(signalTimeout);
+        if (err.name === "AbortError") {
+          throw new Error("Connection request to InfiniteGen model clusters timed out (60 seconds limit).");
+        }
+        if (err.message === "Failed to fetch") {
+          throw new Error("Failed to fetch. This usually indicates a local network loss or CORS browser blocks from local directories.");
+        }
+        throw err;
+      }
+    }
+
+    function translateAspectRatioToRes(ratio) {
+      const dict = {
+        "1:1": "1024 x 1024 px",
+        "16:9": "1456 x 816 px",
+        "9:16": "816 x 1456 px",
+        "4:3": "1152 x 864 px",
+        "3:2": "1216 x 808 px"
+      };
+      return dict[ratio] || "1024 x 1024 px";
+    }
+
+    // Render Preview outputs cards inside viewport preview grid
+    function displayViewportRenderPreviews(items) {
+      dom.previewGridView.innerHTML = "";
+      items.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "viewport-card";
+        card.innerHTML = `
+          <img src="${item.url}" alt="${item.prompt}" />
+          <div class="item-card-overlay" style="opacity: 1; background: linear-gradient(to top, rgba(3,2,8,0.9) 0%, transparent 60%);">
+            <div class="overlay-top">
+              <button class="tool-btn" onclick="openLightboxImage('${item.id}')" title="Zoom Composition">
+                <span class="material-symbols-outlined">zoom_in</span>
+              </button>
+            </div>
+            <div class="overlay-bottom">
+              <p class="overlay-prompt" style="-webkit-line-clamp: 1;">${item.prompt}</p>
+            </div>
+          </div>
+        `;
+        dom.previewGridView.appendChild(card);
+      });
+    }
+
+    // Persistent Memory Gallery management
+    function initGalleryHistory() {
+      const rawGallery = localStorage.getItem("inf_gen_gallery_items");
+      if (rawGallery) {
+        try {
+          const rawParsed = JSON.parse(rawGallery);
+          // Clean URLs inside storage dynamically to handle older records
+          savedCreations = rawParsed.map(item => ({
+            ...item,
+            url: ensureAbsoluteUrl(item.url)
+          }));
+        } catch (e) {
+          savedCreations = [];
+        }
+      }
+      renderGalleryGrid();
+    }
+
+    function renderGalleryGrid() {
+      dom.galleryRenderTarget.innerHTML = "";
+      const searchVal = dom.gallerySearchField.value.trim().toLowerCase();
+
+      const itemsToRender = savedCreations.filter(item => {
+        const searchHit = item.prompt.toLowerCase().includes(searchVal);
+        const favoriteHit = filterFavoritesOnly ? item.favorite : true;
+        return searchHit && favoriteHit;
+      });
+
+      if (itemsToRender.length === 0) {
+        dom.galleryRenderTarget.innerHTML = `
+          <div class="gallery-empty-state">
+            <span class="material-symbols-outlined">photo_library</span>
+            <h3>No Creations Discovered</h3>
+            <p>Your local search filters matched 0 instances. Try altering parameters or synthesize a new asset.</p>
+          </div>
+        `;
+        return;
+      }
+
+      itemsToRender.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "gallery-item-card";
+        card.innerHTML = `
+          <img src="${item.url}" alt="${item.prompt}" loading="lazy" />
+          <div class="item-card-overlay">
+            <div class="overlay-top">
+              <button class="tool-btn favorite-btn ${item.favorite ? 'active' : ''}" onclick="toggleFavoriteState('${item.id}', event)" title="Favorite Item">
+                <span class="material-symbols-outlined">${item.favorite ? 'star' : 'star_border'}</span>
+              </button>
+              <button class="tool-btn" onclick="removeGalleryItem('${item.id}', event)" title="Remove Composition">
+                <span class="material-symbols-outlined">delete</span>
+              </button>
+            </div>
+            <div class="overlay-bottom">
+              <span class="overlay-badge">${item.aspect}</span>
+              <p class="overlay-prompt">${item.prompt}</p>
+              <div class="overlay-meta">
+                <div class="meta-tag"><span class="material-symbols-outlined">layers</span> ${item.model}</div>
+                <div class="meta-tag"><span class="material-symbols-outlined">schedule</span> ${item.time.split(',')[0]}</div>
+              </div>
+              <div class="overlay-toolkit">
+                <button class="tool-btn" onclick="copyPromptContext('${item.prompt}', event)" title="Copy Text Prompt">
+                  <span class="material-symbols-outlined" style="font-size:1.1rem;">content_copy</span>
+                </button>
+                <button class="tool-btn" onclick="regenerateItem('${item.id}', event)" title="Regenerate Compositions">
+                  <span class="material-symbols-outlined" style="font-size:1.1rem;">refresh</span>
+                </button>
+                <button class="tool-btn" onclick="shareImageUrl('${item.id}', event)" title="Copy Share Link">
+                  <span class="material-symbols-outlined" style="font-size:1.1rem;">share</span>
+                </button>
+                <button class="tool-btn" onclick="downloadMasterImage('${item.url}', '${item.id}', event)" title="Download High-Res">
+                  <span class="material-symbols-outlined" style="font-size:1.1rem;">download</span>
+                </button>
+                <button class="tool-btn" onclick="openLightboxImage('${item.id}', event)" title="Fullscreen Panel">
+                  <span class="material-symbols-outlined" style="font-size:1.1rem;">fullscreen</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+        dom.galleryRenderTarget.appendChild(card);
+      });
+    }
+
+    // Gallery operations logic
+    window.toggleFavoriteState = function(id, event) {
+      if (event) event.stopPropagation();
+      const index = savedCreations.findIndex(c => c.id === id);
+      if (index !== -1) {
+        savedCreations[index].favorite = !savedCreations[index].favorite;
+        localStorage.setItem("inf_gen_gallery_items", JSON.stringify(savedCreations));
+        renderGalleryGrid();
+        showToast(savedCreations[index].favorite ? "Creation catalogued to favorites list." : "Creation removed from favorites.", "info");
+      }
+    };
+
+    window.removeGalleryItem = function(id, event) {
+      if (event) event.stopPropagation();
+      if (confirm("Are you sure you want to permanently delete this AI composition?")) {
+        savedCreations = savedCreations.filter(c => c.id !== id);
+        localStorage.setItem("inf_gen_gallery_items", JSON.stringify(savedCreations));
+        renderGalleryGrid();
+        showToast("Composition deleted from system history.", "info");
+      }
+    };
+
+    window.copyPromptContext = function(text, event) {
+      if (event) event.stopPropagation();
+      navigator.clipboard.writeText(text)
+        .then(() => showToast("Prompt text copied to clipboard memory.", "success"))
+        .catch(() => showToast("Clipboard transfer declined.", "error"));
+    };
+
+    window.regenerateItem = function(id, event) {
+      if (event) event.stopPropagation();
+      const instance = savedCreations.find(c => c.id === id);
+      if (instance) {
+        dom.txtPrompt.value = instance.prompt;
+        dom.txtNegativePrompt.value = instance.negativePrompt !== "none" ? instance.negativePrompt : "";
+        if (instance.seed) dom.valSeed.value = instance.seed;
+        if (instance.steps) dom.valSteps.value = instance.steps;
+
+        if (instance.aspect) {
+          activeAspectRatio = instance.aspect;
+          document.querySelectorAll("#aspect-selector .aspect-btn").forEach(btn => {
+            btn.classList.toggle("active", btn.dataset.aspect === activeAspectRatio);
+          });
+        }
+
+        document.getElementById("generator").scrollIntoView({ behavior: "smooth" });
+        showToast("Loaded original generation options onto control deck.", "info");
+      }
+    };
+
+    window.shareImageUrl = function(id, event) {
+      if (event) event.stopPropagation();
+      const instance = savedCreations.find(c => c.id === id);
+      if (!instance) return;
+
+      const shareStructure = {
+        title: "InfiniteGen Masterpiece",
+        text: `Behold this generated AI art composition: "${instance.prompt}"`,
+        url: instance.url
+      };
+
+      if (navigator.share && navigator.canShare && navigator.canShare(shareStructure)) {
+        navigator.share(shareStructure)
+          .then(() => showToast("System sharing menu accessed successfully.", "success"))
+          .catch(() => {});
+      } else {
+        // Fallback standard copy to Clipboard
+        navigator.clipboard.writeText(instance.url)
+          .then(() => showToast("Image direct reference URL loaded to clipboard.", "success"))
+          .catch(() => showToast("Clipboard write error occurred.", "error"));
+      }
+    };
+
+    window.downloadMasterImage = async function(url, id, event) {
+      if (event) event.stopPropagation();
+      showToast("Accessing media resource from CDN cloud...", "info");
+
+      try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error();
+        const binaryStream = await response.blob();
+        const outputObject = URL.createObjectURL(binaryStream);
+
+        const virtualAnchor = document.createElement("a");
+        virtualAnchor.href = outputObject;
+        virtualAnchor.download = `infinitegen-${id}.png`;
+        document.body.appendChild(virtualAnchor);
+        virtualAnchor.click();
+        document.body.removeChild(virtualAnchor);
+        URL.revokeObjectURL(outputObject);
+        showToast("High resolution PNG download finalized.", "success");
+      } catch (err) {
+        // Safe redirect on CORS or remote access faults
+        window.open(url, "_blank");
+        showToast("Opened high-resolution canvas artifact in new browser window tab.", "info");
+      }
+    };
+
+    // Fullscreen view modal interface controls
+    window.openLightboxImage = function(id, event) {
+      if (event) event.stopPropagation();
+      const target = savedCreations.find(c => c.id === id);
+      if (!target) return;
+
+      dom.lightboxMainImg.src = target.url;
+      dom.lightboxDisplayPrompt.innerText = target.prompt;
+
+      dom.lightboxDisplayMeta.innerHTML = `
+        <span><strong>Sampling Steps:</strong> ${target.steps || "8"}</span>
+        <span><strong>Dimensions:</strong> ${target.resolution}</span>
+        <span><strong>Render Timestamp:</strong> ${target.time}</span>
+        ${target.seed ? `<span><strong>Seed:</strong> ${target.seed}</span>` : ""}
+      `;
+
+      dom.lightboxDisplayActions.innerHTML = `
+        <button class="btn btn-secondary" onclick="copyPromptContext('${target.prompt}')">Copy prompt</button>
+        <button class="btn btn-secondary" onclick="toggleFavoriteState('${target.id}'); dom.lightboxModal.classList.remove('show');">Favorite</button>
+        <button class="btn btn-primary" onclick="downloadMasterImage('${target.url}', '${target.id}')">Download PNG</button>
+      `;
+
+      dom.lightboxModal.classList.add("show");
+    };
+  </script>
+</body>
+</html>
